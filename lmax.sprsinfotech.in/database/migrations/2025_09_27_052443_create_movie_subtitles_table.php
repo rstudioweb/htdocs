@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('movie_seo_settings', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('movie_id')->constrained()->cascadeOnDelete();
+    $table->string('seo_image')->nullable();
+    $table->string('meta_title')->nullable();
+    $table->string('google_site_verification')->nullable();
+    $table->string('meta_keywords')->nullable();
+    $table->string('canonical_url')->nullable();
+    $table->text('short_description')->nullable();
+    $table->timestamps();
+});
+
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('movie_subtitles');
+    }
+};
